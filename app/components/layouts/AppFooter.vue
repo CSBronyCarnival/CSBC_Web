@@ -18,7 +18,7 @@
           <a href="https://gitee.com/CSBronyCarnival" target="_blank" class="social-link"><img :src="nightSrc('/img/link/gitee.svg')" alt="Gitee"></a>
         </div>
         <div class="footer-copyright">
-          <p>&copy; 2022-2025 CSBronyCarnival<br><a href="https://github.com/CSBronyCarnival/CSBC_Web" target="_blank">{{ $t('footer.sourceCode') }}</a></p>
+          <p>&copy; 2022-2027 CSBronyCarnival<br><a href="https://github.com/CSBronyCarnival/CSBC_Web" target="_blank">{{ $t('footer.sourceCode') }}</a></p>
         </div>
       </div>
       <div class="footer-right">
@@ -37,7 +37,8 @@
           </li>
         </ul>
         <div class="footer-record">
-          <p><a href="https://beian.miit.gov.cn/" target="_blank">闽ICP备2024035737号</a></p>
+          <p><a href="https://beian.miit.gov.cn/" target="_blank">闽ICP备2026051539号-1</a></p>
+          <p><a href="https://beian.mps.gov.cn/#/query/webSearch?code=35052602000385" target="_blank" class="record-police"><img src="/img/beian.png" alt="">闽公网安备35052602000385号</a></p>
         </div>
       </div>
     </div>
@@ -272,6 +273,22 @@ onUnmounted(() => {
 }
 .footer-record {
   margin-top: 15px;
+}
+.footer-record p + p {
+  margin-top: 4px;
+}
+.footer-record .record-police {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.footer-record .record-police img {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+.footer.night .footer-record .record-police img {
+  opacity: 0.85;
 }
 .footer-record p,
 .footer-record a {
