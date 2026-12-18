@@ -2,9 +2,11 @@
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 
 useHead({ title: computed(() => t('pageTitle.ticket')) })
+
+const ticketUrl = computed(() => locale.value === 'en' ? null : 'https://ticket.csbronycarnival.com')
 
 const cards = computed(() => [
   {
@@ -12,7 +14,7 @@ const cards = computed(() => [
     unit: t('ticket.card1.unit'),
     features: [t('ticket.card1.feature1'), t('ticket.card1.feature2'), t('ticket.card1.feature3')].filter(Boolean),
     btn: t('ticket.card1.btn'),
-    href: 'https://item.taobao.com/item.htm?ft=t&id=1011981103289'
+    href: ticketUrl.value ?? 'https://item.taobao.com/item.htm?ft=t&id=1011981103289'
   },
   {
     title: t('ticket.card2.title'),
@@ -20,7 +22,7 @@ const cards = computed(() => [
     unit: t('ticket.card2.unit'),
     features: [t('ticket.card2.feature1'), t('ticket.card2.feature2'), t('ticket.card2.feature3'), t('ticket.card2.feature4')].filter(Boolean),
     btn: t('ticket.card2.btn'),
-    href: 'https://item.taobao.com/item.htm?ft=t&id=1014238524305',
+    href: ticketUrl.value ?? 'https://item.taobao.com/item.htm?ft=t&id=1014238524305',
     featured: true
   },
   {
@@ -28,7 +30,7 @@ const cards = computed(() => [
     unit: t('ticket.card3.unit'),
     features: [t('ticket.card3.feature1'), t('ticket.card3.feature2'), t('ticket.card3.feature3')].filter(Boolean),
     btn: t('ticket.card3.btn'),
-    href: 'https://item.taobao.com/item.htm?ft=t&id=1011982387024'
+    href: ticketUrl.value ?? 'https://item.taobao.com/item.htm?ft=t&id=1011982387024'
   }
 ])
 </script>

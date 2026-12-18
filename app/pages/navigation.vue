@@ -1,7 +1,8 @@
 <script setup>
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-const { t } = useI18n()
+const { t, locale } = useI18n()
+const ticketUrl = computed(() => locale.value === 'en' ? null : 'https://ticket.csbronycarnival.com')
 useHead({ title: computed(() => t('pageTitle.navigation')) })
 </script>
 
@@ -34,7 +35,7 @@ useHead({ title: computed(() => t('pageTitle.navigation')) })
           :subtitle="$t('navPage.card1.subtitle')"
           :title="$t('navPage.card1.title')"
           :description="$t('navPage.card1.desc')"
-          button-href="https://item.taobao.com/item.htm?ft=t&id=1011988599464"
+          :button-href="ticketUrl ?? 'https://item.taobao.com/item.htm?ft=t&id=1011988599464'"
           :button-text="$t('navPage.card1.btn')"
         />
         <VenueFeatureCard
@@ -42,7 +43,7 @@ useHead({ title: computed(() => t('pageTitle.navigation')) })
           :subtitle="$t('navPage.card2.subtitle')"
           :title="$t('navPage.card2.title')"
           :description="$t('navPage.card2.desc')"
-          button-href="https://item.taobao.com/item.htm?ft=t&id=1013484277299"
+          :button-href="ticketUrl ?? 'https://item.taobao.com/item.htm?ft=t&id=1013484277299'"
           :button-text="$t('navPage.card2.btn')"
         />
         <VenueFeatureCard
