@@ -37,7 +37,7 @@
           </li>
         </ul>
         <div class="footer-record">
-          <p><a href="https://beian.miit.gov.cn/" target="_blank">闽ICP备2026051539号-1</a></p>
+          <p><a href="https://beian.miit.gov.cn/" target="_blank" class="record-icp"><img src="/img/icp-beian.png" alt="">闽ICP备2026051539号-1</a></p>
           <p><a href="https://beian.mps.gov.cn/#/query/webSearch?code=35052602000385" target="_blank" class="record-police"><img src="/img/beian.png" alt="">闽公网安备35052602000385号</a></p>
         </div>
       </div>
@@ -277,17 +277,20 @@ onUnmounted(() => {
 .footer-record p + p {
   margin-top: 4px;
 }
-.footer-record .record-police {
+.footer-record .record-police,
+.footer-record .record-icp {
   display: inline-flex;
   align-items: center;
   gap: 4px;
 }
-.footer-record .record-police img {
+.footer-record .record-police img,
+.footer-record .record-icp img {
   width: 16px;
   height: 16px;
   flex-shrink: 0;
 }
-.footer.night .footer-record .record-police img {
+.footer.night .footer-record .record-police img,
+.footer.night .footer-record .record-icp img {
   opacity: 0.85;
 }
 .footer-record p,
