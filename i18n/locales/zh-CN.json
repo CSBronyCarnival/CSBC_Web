@@ -21,7 +21,9 @@
     "gallery": "画廊",
     "conbook": "场刊",
     "news": "展会消息",
-    "night": "夜下扬蹄"
+    "night": "夜下扬蹄",
+    "prev": "上一页导航",
+    "next": "下一页导航"
   },
   "hero": {
     "title": "华南马聚CSBC2027",

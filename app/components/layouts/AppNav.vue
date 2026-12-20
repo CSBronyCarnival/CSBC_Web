@@ -1,22 +1,64 @@
 <template>
-  <nav class="top-nav" :class="{ 'mobile-open': mobileOpen, collapsed: isCollapsed, night: isNight }">
+  <nav class="top-nav" :class="{ 'mobile-open': mobileOpen, collapsed: isCollapsed, peek: navPeek, night: isNight }">
     <div class="nav-inner">
       <div class="nav-links">
-        <ClickTilt
-          v-for="item in items"
-          :key="item.id"
+        <button
+          v-if="totalPages > 1"
+          class="page-btn"
+          :disabled="page === 0"
+          :aria-label="$t('nav.prev')"
+          @click="goPage(page - 1)"
         >
-          <NuxtLink
-            :to="item.href"
-            class="nav-link"
-            :class="{ active: activeSection === item.id }"
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 18l-6-6 6-6" />
+          </svg>
+        </button>
+
+        <div
+          ref="pagesEl"
+          class="nav-pages"
+          :style="pagesStyle"
+        >
+          <div
+            v-for="(group, gi) in pagedItems"
+            :key="gi"
+            class="nav-page"
+            :class="{ 'is-active': gi === page, 'is-prev': gi < page, 'is-next': gi > page }"
+            :inert="gi !== page"
+            :aria-hidden="gi !== page"
           >
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <use :href="`${item.icon}#icon`" />
-            </svg>
-            <span>{{ item.label }}</span>
-          </NuxtLink>
-        </ClickTilt>
+            <div class="nav-page-inner">
+              <ClickTilt
+                v-for="item in group"
+                :key="item.id"
+              >
+                <NuxtLink
+                  :to="item.href"
+                  class="nav-link"
+                  :class="{ active: activeSection === item.id }"
+                >
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <use :href="`${item.icon}#icon`" />
+                  </svg>
+                  <span>{{ item.label }}</span>
+                </NuxtLink>
+              </ClickTilt>
+            </div>
+          </div>
+        </div>
+
+        <button
+          v-if="totalPages > 1"
+          class="page-btn"
+          :disabled="page >= totalPages - 1"
+          :aria-label="$t('nav.next')"
+          @click="goPage(page + 1)"
+        >
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 18l6-6-6-6" />
+          </svg>
+        </button>
+
         <span class="nav-divider"></span>
         <ClickTilt :disabled="localeLoading">
           <button
@@ -91,13 +133,14 @@
 </template>
 
 <script setup>
-import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
+import { ref, computed, watch, onMounted, onUnmounted, nextTick } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 const route = useRoute()
 const { t, locale, setLocale } = useI18n()
 
 const mobileOpen = ref(false)
+const navPeek = ref(false)
 const scrollY = ref(0)
 const localeLoading = ref(false)
 
@@ -111,6 +154,14 @@ const isNight = computed(() => route.path.startsWith('/night'))
 
 function onScroll() {
   scrollY.value = window.scrollY
+}
+
+function onMouseMove(e) {
+  navPeek.value = e.clientY <= 72
+}
+
+function onMouseLeave() {
+  navPeek.value = false
 }
 
 async function toggleLang() {
@@ -131,13 +182,21 @@ async function handleMobileLangToggle() {
   mobileOpen.value = false
 }
 
-onMounted(() => {
+onMounted(async () => {
   window.addEventListener('scroll', onScroll, { passive: true })
+  window.addEventListener('mousemove', onMouseMove, { passive: true })
+  document.documentElement.addEventListener('mouseleave', onMouseLeave)
   onScroll()
+  await nextTick()
+  measure()
+  observePages()
 })
 
 onUnmounted(() => {
   window.removeEventListener('scroll', onScroll)
+  window.removeEventListener('mousemove', onMouseMove)
+  document.documentElement.removeEventListener('mouseleave', onMouseLeave)
+  ro?.disconnect()
 })
 
 const items = computed(() => [
@@ -176,6 +235,67 @@ const activeSection = computed(() => {
   return pageItem ? pageItem.id : ''
 })
 
+const PAGE_SIZE = 5
+
+const pagedItems = computed(() => {
+  const groups = []
+  for (let i = 0; i < items.value.length; i += PAGE_SIZE) {
+    groups.push(items.value.slice(i, i + PAGE_SIZE))
+  }
+  return groups
+})
+
+const totalPages = computed(() => pagedItems.value.length)
+const page = ref(0)
+
+const pagesEl = ref(null)
+const pageWidths = ref([])
+let ro
+
+const pagesStyle = computed(() => {
+  const w = pageWidths.value[page.value]
+  return w ? { width: `${w}px` } : undefined
+})
+
+function measure() {
+  const el = pagesEl.value
+  if (!el) return
+  const next = Array.from(el.children).map(
+    child => child.firstElementChild?.getBoundingClientRect().width ?? 0
+  )
+  if (next.length !== pageWidths.value.length || next.some((w, i) => w !== pageWidths.value[i])) {
+    pageWidths.value = next
+  }
+}
+
+function observePages() {
+  ro?.disconnect()
+  if (!pagesEl.value || typeof ResizeObserver === 'undefined') return
+  ro = new ResizeObserver(() => measure())
+  Array.from(pagesEl.value.children).forEach(child => {
+    if (child.firstElementChild) ro.observe(child.firstElementChild)
+  })
+}
+
+function goPage(target) {
+  page.value = Math.min(Math.max(target, 0), totalPages.value - 1)
+}
+
+watch(activeSection, (id) => {
+  const idx = pagedItems.value.findIndex(group => group.some(item => item.id === id))
+  if (idx !== -1) page.value = idx
+})
+
+watch(totalPages, (n) => {
+  if (page.value > n - 1) page.value = Math.max(0, n - 1)
+})
+
+watch(pagedItems, async () => {
+  await nextTick()
+  measure()
+  observePages()
+})
+
 // 路由切换时关闭移动端菜单
 watch(() => route.path, () => {
   mobileOpen.value = false
@@ -212,7 +332,8 @@ watch(() => route.path, () => {
 .top-nav.collapsed .nav-inner {
   transform: translateY(-54px);
 }
-.top-nav.collapsed .nav-inner:hover {
+.top-nav.collapsed .nav-inner:hover,
+.top-nav.collapsed.peek .nav-inner {
   transform: translateY(0);
 }
 
@@ -221,6 +342,68 @@ watch(() => route.path, () => {
   align-items: center;
   gap: 4px;
 }
+
+.nav-pages {
+  display: grid;
+  align-items: center;
+  overflow: hidden;
+  transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-page {
+  grid-area: 1 / 1;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+.nav-page-inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  width: max-content;
+  white-space: nowrap;
+}
+.nav-page.is-prev {
+  transform: translateX(calc(-100% - 8px));
+  pointer-events: none;
+}
+.nav-page.is-next {
+  transform: translateX(calc(100% + 8px));
+  pointer-events: none;
+}
+.nav-page.is-active {
+  transform: translateX(0);
+}
+
+.page-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #555;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.2s ease, color 0.2s ease, opacity 0.25s ease;
+}
+.page-btn:not(:disabled):hover {
+  background: rgba(79, 167, 255, 0.12);
+  color: #3498db;
+}
+.page-btn:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+.page-btn svg {
+  flex-shrink: 0;
+}
+
 .nav-link {
   display: flex;
   align-items: center;
@@ -273,6 +456,13 @@ watch(() => route.path, () => {
 }
 .top-nav.night .nav-link.active {
   background: rgba(79, 167, 255, 0.2);
+  color: #4fa7ff;
+}
+.top-nav.night .page-btn {
+  color: rgba(255, 255, 255, 0.7);
+}
+.top-nav.night .page-btn:not(:disabled):hover {
+  background: rgba(255, 255, 255, 0.1);
   color: #4fa7ff;
 }
 

@@ -21,7 +21,9 @@
     "gallery": "Gallery",
     "conbook": "Conbook",
     "news": "News",
-    "night": "Concert"
+    "night": "Concert",
+    "prev": "Previous links",
+    "next": "More links"
   },
   "hero": {
     "title": "China Southern Brony Carnival 2027",
