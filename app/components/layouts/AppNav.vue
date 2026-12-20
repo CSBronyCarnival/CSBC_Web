@@ -2,17 +2,18 @@
   <nav class="top-nav" :class="{ 'mobile-open': mobileOpen, collapsed: isCollapsed, peek: navPeek, night: isNight }">
     <div class="nav-inner">
       <div class="nav-links">
-        <button
-          v-if="totalPages > 1"
-          class="page-btn"
-          :disabled="page === 0"
-          :aria-label="$t('nav.prev')"
-          @click="goPage(page - 1)"
-        >
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M15 18l-6-6 6-6" />
-          </svg>
-        </button>
+        <ClickTilt v-if="totalPages > 1" :disabled="page === 0">
+          <button
+            class="page-btn"
+            :disabled="page === 0"
+            :aria-label="$t('nav.prev')"
+            @click="goPage(page - 1)"
+          >
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 18l-6-6 6-6" />
+            </svg>
+          </button>
+        </ClickTilt>
 
         <div
           ref="pagesEl"
@@ -47,17 +48,18 @@
           </div>
         </div>
 
-        <button
-          v-if="totalPages > 1"
-          class="page-btn"
-          :disabled="page >= totalPages - 1"
-          :aria-label="$t('nav.next')"
-          @click="goPage(page + 1)"
-        >
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M9 18l6-6-6-6" />
-          </svg>
-        </button>
+        <ClickTilt v-if="totalPages > 1" :disabled="page >= totalPages - 1">
+          <button
+            class="page-btn"
+            :disabled="page >= totalPages - 1"
+            :aria-label="$t('nav.next')"
+            @click="goPage(page + 1)"
+          >
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 18l6-6-6-6" />
+            </svg>
+          </button>
+        </ClickTilt>
 
         <span class="nav-divider"></span>
         <ClickTilt :disabled="localeLoading">
@@ -93,24 +95,26 @@
           </svg>
         </button>
 
-        <div class="mobile-nav-links">
-          <ClickTilt
-            v-for="(item, index) in items"
-            :key="item.id"
-          >
-            <NuxtLink
-              :to="item.href"
-              class="mobile-link"
-              :class="{ active: activeSection === item.id }"
-              :style="{ '--i': index }"
-              @click="mobileOpen = false"
+        <div class="mobile-drawer-scroll" @click.self="mobileOpen = false">
+          <div class="mobile-nav-links">
+            <ClickTilt
+              v-for="(item, index) in items"
+              :key="item.id"
             >
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <use :href="`${item.icon}#icon`" />
-              </svg>
-              <span>{{ item.label }}</span>
-            </NuxtLink>
-          </ClickTilt>
+              <NuxtLink
+                :to="item.href"
+                class="mobile-link"
+                :class="{ active: activeSection === item.id }"
+                :style="{ '--i': index }"
+                @click="mobileOpen = false"
+              >
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <use :href="`${item.icon}#icon`" />
+                </svg>
+                <span>{{ item.label }}</span>
+              </NuxtLink>
+            </ClickTilt>
+          </div>
         </div>
 
         <button
@@ -488,10 +492,23 @@ watch(() => route.path, () => {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 40px 32px;
+  overflow: hidden;
   z-index: 999;
   pointer-events: auto;
+}
+.mobile-drawer-scroll {
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: safe center;
+  gap: 8px;
+  padding: 40px 32px 80px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
 }
 .mobile-nav-links {
   display: flex;
