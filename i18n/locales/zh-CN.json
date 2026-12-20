@@ -13,7 +13,7 @@
     "night": "夜下扬蹄",
     "notFound": "未找到文章",
     "error": "出错了",
-    "applications": "招贤纳士",
+    "applications": "招募",
     "event": "展会详情"
   },
   "nav": {
@@ -26,7 +26,7 @@
     "night": "夜下扬蹄",
     "prev": "上一页导航",
     "next": "下一页导航",
-    "applications": "招贤纳士",
+    "applications": "招募",
     "event": "展会详情"
   },
   "hero": {
@@ -269,7 +269,7 @@
     }
   },
   "applications": {
-    "hero": "招贤纳士",
+    "hero": "招募",
     "heroSub": "Applications",
     "title": "我们需要你!",
     "intro": "展会相关申请涵盖 Panel 专题活动、摊位、STAFF 志愿者与夜下扬蹄演出等方向。请选择对应类别并填写问卷。",
