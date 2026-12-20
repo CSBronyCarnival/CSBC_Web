@@ -27,7 +27,7 @@
           <h1>{{ $t('hero.title') }}</h1>
           <p class="hero-poem">{{ $t('hero.poem') }}</p>
           <p>{{ $t('hero.date') }}</p>
-          <BaseButton href="https://qm.qq.com/q/kP0n8Mng9G" variant="hero">{{ $t('hero.join') }}</BaseButton>
+          <BaseButton to="/event" variant="hero">{{ $t('hero.viewDetails') }}</BaseButton>
         </div>
       </div>
     </div>
