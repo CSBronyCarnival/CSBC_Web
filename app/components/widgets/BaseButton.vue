@@ -1,6 +1,9 @@
 <template>
-  <ClickTilt>
-    <NuxtLink v-if="to" :to="to" :class="['btn', `btn-${variant}`]">
+  <ClickTilt :disabled="disabled">
+    <span v-if="disabled" :class="['btn', `btn-${variant}`, 'is-disabled']" aria-disabled="true">
+      <slot />
+    </span>
+    <NuxtLink v-else-if="to" :to="to" :class="['btn', `btn-${variant}`]">
       <slot />
     </NuxtLink>
     <a v-else :href="href" :class="['btn', `btn-${variant}`]" :target="isExternal(href) ? '_blank' : undefined">
@@ -13,7 +16,8 @@
 defineProps({
   href: { type: String, default: '#' },
   to: { type: String, default: '' },
-  variant: { type: String, default: 'section' } // hero | section | pricing
+  variant: { type: String, default: 'section' }, // hero | section | pricing
+  disabled: { type: Boolean, default: false }
 })
 
 const isExternal = (href) => href?.startsWith('http')
@@ -26,6 +30,12 @@ const isExternal = (href) => href?.startsWith('http')
   font-weight: 600;
   transition: all 0.3s ease;
   margin-top: 10px;
+}
+.btn.is-disabled {
+  opacity: 0.5;
+  filter: grayscale(1);
+  cursor: not-allowed;
+  pointer-events: none;
 }
 
 /* Hero 按钮 */

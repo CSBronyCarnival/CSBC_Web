@@ -12,7 +12,8 @@
     "news": "News",
     "night": "Prance The Night",
     "notFound": "Article not found",
-    "error": "Something went wrong"
+    "error": "Something went wrong",
+    "applications": "Applications"
   },
   "nav": {
     "home": "Home",
@@ -23,7 +24,8 @@
     "news": "News",
     "night": "Concert",
     "prev": "Previous links",
-    "next": "More links"
+    "next": "More links",
+    "applications": "Applications"
   },
   "hero": {
     "title": "China Southern Brony Carnival 2027",
@@ -38,10 +40,22 @@
     "desc": "By a chance, We held our first convention at 2022\nFive years have passed, And our original intention remains unchanged.\nIt is our honor to come across you here!",
     "modelCredit": "Model by:",
     "items": [
-      { "title": "Non-profit", "desc": "Non commercial operations. Purest convention experience." },
-      { "title": "Multicultural diversity", "desc": "No matter where you come from, the door of friendship is open to you." },
-      { "title": "Enhanced interactivity", "desc": "More interactive activities, More immersive experience." },
-      { "title": "Multi level, wide depth", "desc": "Not only limited to canon contents, but also fan contents." }
+      {
+        "title": "Non-profit",
+        "desc": "Non commercial operations. Purest convention experience."
+      },
+      {
+        "title": "Multicultural diversity",
+        "desc": "No matter where you come from, the door of friendship is open to you."
+      },
+      {
+        "title": "Enhanced interactivity",
+        "desc": "More interactive activities, More immersive experience."
+      },
+      {
+        "title": "Multi level, wide depth",
+        "desc": "Not only limited to canon contents, but also fan contents."
+      }
     ]
   },
   "about": {
@@ -109,9 +123,24 @@
     "hotelSub": "Venue",
     "address": "Location: 1961 Huaguan Road (Huanguan Lu), Tianhe District, Guangzhou",
     "desc": "Swissôtel Guangzhou is located in the Software Park, central to Tianhe Intelligence City(IBD). The hotel has 364 rooms with a modern Oriental style. With All-day dining , Chinese and Japanese Restaurant.Moreover, it has an outdoor swimming pool, a well-equipped fitness center and a 15,000sqm outdoor garden. At Swissôtel, we want you to live life well by encouraging you to live in the moment.",
-    "card1": { "subtitle": "Classic Room 1", "title": "1 King Size Bed", "desc": "", "btn": "Book Now" },
-    "card2": { "subtitle": "Classic Room 2", "title": "2 Single Size Beds", "desc": "", "btn": "Book Now" },
-    "card3": { "subtitle": "Venue", "title": "Manestage", "desc": "", "btn": "More Information" },
+    "card1": {
+      "subtitle": "Classic Room 1",
+      "title": "1 King Size Bed",
+      "desc": "",
+      "btn": "Book Now"
+    },
+    "card2": {
+      "subtitle": "Classic Room 2",
+      "title": "2 Single Size Beds",
+      "desc": "",
+      "btn": "Book Now"
+    },
+    "card3": {
+      "subtitle": "Venue",
+      "title": "Manestage",
+      "desc": "",
+      "btn": "More Information"
+    },
     "transportation": "Map and Navigation",
     "intro": "2026 CSBC Southern China Brony Carnival (July 18-19) will be held at Guangzhou Swissotel, located at No. 1961 Huaguan Road, Tianhe District, Guangzhou City, Guangdong Province. For attendees heading to the venue, please get off at Tianhe Smart City Station on Guangzhou Metro Line 21. During operating hours, you can take the Brony Bus. It is approximately 1.1 km (about a 17-minute walk) from the metro station to the venue. Alternatively, you may take Bus B26 or Bus 491 for one stop to reduce walking distance.",
     "arrival": {
@@ -235,6 +264,31 @@
     "period": {
       "winter": "Winter",
       "summer": "Summer"
+    }
+  },
+  "applications": {
+    "hero": "Applications",
+    "heroSub": "参展申请",
+    "title": "We Need You!",
+    "intro": "Convention applications cover Panel events, booths, STAFF volunteers and Prance The Night performances. Choose the category below and fill in the questionnaire.",
+    "formBtn": "Not Yet Open",
+    "items": {
+      "panel": {
+        "title": "Panel Events",
+        "desc": "Apply to host a themed talk, interactive discussion or other special program. See the questionnaire for details."
+      },
+      "booth": {
+        "title": "Booth",
+        "desc": "Apply for a convention booth to showcase and share fan merchandise and works on site. See the questionnaire for details."
+      },
+      "staff": {
+        "title": "STAFF (Volunteer)",
+        "desc": "Join the convention crew and help with guiding, event execution and on-site order. See the questionnaire for details."
+      },
+      "musician": {
+        "title": "Prance The Night Performance",
+        "desc": "Sign up to be a legend at Prance The Night! See the questionnaire for details."
+      }
     }
   }
 }

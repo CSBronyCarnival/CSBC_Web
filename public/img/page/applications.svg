@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+  <symbol id="icon" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M8 4V3a1 1 0 011-1h6a1 1 0 011 1v1h2a2 2 0 012 2v14a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h2Z" />
+      <path d="M8 11h.01M8 16h.01M12 11h4M12 16h4" />
+    </g>
+  </symbol>
+  <use href="#icon" />
+</svg>
