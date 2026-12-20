@@ -9,11 +9,12 @@
     "navigation": "场地交通和订房相关",
     "contact": "联系我们",
     "conbook": "场刊",
-    "news": "展会消息",
+    "news": "新闻",
     "night": "夜下扬蹄",
     "notFound": "未找到文章",
     "error": "出错了",
-    "applications": "招贤纳士"
+    "applications": "招贤纳士",
+    "event": "展会详情"
   },
   "nav": {
     "home": "首页",
@@ -21,11 +22,12 @@
     "ticket": "票价",
     "gallery": "画廊",
     "conbook": "场刊",
-    "news": "展会消息",
+    "news": "新闻",
     "night": "夜下扬蹄",
     "prev": "上一页导航",
     "next": "下一页导航",
-    "applications": "招贤纳士"
+    "applications": "招贤纳士",
+    "event": "展会详情"
   },
   "hero": {
     "title": "华南马聚CSBC2027",
@@ -225,7 +227,7 @@
     "next": "下一页"
   },
   "news": {
-    "hero": "展会消息",
+    "hero": "新闻",
     "heroSub": "News",
     "back": "返回",
     "notFound": "未找到该文章"
@@ -291,5 +293,9 @@
         "highlight": "当巨神"
       }
     }
+  },
+  "event": {
+    "hero": "展会详情",
+    "heroSub": "Event"
   }
 }

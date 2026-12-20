@@ -4,7 +4,7 @@ import { useI18n } from 'vue-i18n'
 
 const { t, locale } = useI18n()
 
-useHead({ title: computed(() => t('pageTitle.ticket')) })
+useHead({ title: computed(() => t('pageTitle.event')) })
 
 const ticketUrl = computed(() => locale.value === 'en' ? null : 'https://ticket.csbronycarnival.com')
 
@@ -37,7 +37,7 @@ const cards = computed(() => [
 
 <template>
   <div class="ticket-page">
-    <SubpageHero :title="$t('ticket.hero')" :subtitle="$t('ticket.heroSub')" icon="/img/page/ticket.svg" />
+    <SubpageHero :title="$t('event.hero')" :subtitle="$t('event.heroSub')" icon="/img/page/event.svg" />
 
     <section class="pricing-section" id="ticket">
       <div class="container">

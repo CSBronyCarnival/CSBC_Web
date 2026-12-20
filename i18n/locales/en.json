@@ -13,7 +13,8 @@
     "night": "Prance The Night",
     "notFound": "Article not found",
     "error": "Something went wrong",
-    "applications": "Applications"
+    "applications": "Applications",
+    "event": "Event"
   },
   "nav": {
     "home": "Home",
@@ -25,7 +26,8 @@
     "night": "Concert",
     "prev": "Previous links",
     "next": "More links",
-    "applications": "Applications"
+    "applications": "Applications",
+    "event": "Event"
   },
   "hero": {
     "title": "China Southern Brony Carnival 2027",
@@ -290,5 +292,9 @@
         "desc": "Sign up to be a legend at Prance The Night! See the questionnaire for details."
       }
     }
+  },
+  "event": {
+    "hero": "Event",
+    "heroSub": "展会详情"
   }
 }
