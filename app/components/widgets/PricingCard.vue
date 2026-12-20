@@ -72,20 +72,36 @@ defineProps({
 }
 
 .pricing-tier.featured {
-  background: #3498db;
+  background: linear-gradient(145deg, #43a7e7 0%, #3498db 52%, #2d82c2 100%);
   color: white;
   transform: scale(1.05);
   position: relative;
   overflow: hidden;
+  isolation: isolate;
+  box-shadow: 0 18px 42px rgba(35, 112, 171, 0.2);
 }
 .pricing-tier.featured::before {
   content: '';
   position: absolute;
-  top: 0; left: 0;
-  width: 100%; height: 100%;
-  background: url('/img/ticket-bg.svg') no-repeat 80% center;
-  background-size: 190%;
-  opacity: 0.1;
+  inset: -6% -10%;
+  background: url('/img/ticket-bg.svg') no-repeat 52% center;
+  background-size: 155% auto;
+  opacity: 0.14;
+  transform: rotate(-4deg) scale(1.04);
+  filter: drop-shadow(0 18px 18px rgba(12, 72, 128, 0.14));
+  pointer-events: none;
+}
+.pricing-tier.featured::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 16% 8%, rgba(255, 255, 255, 0.24), transparent 32%),
+    radial-gradient(circle at 88% 92%, rgba(12, 65, 120, 0.22), transparent 42%),
+    repeating-linear-gradient(118deg, rgba(255, 255, 255, 0.045) 0 1px, transparent 1px 9px);
+  opacity: 0.72;
+  mix-blend-mode: soft-light;
+  pointer-events: none;
 }
 .pricing-tier.featured > * {
   position: relative;
