@@ -10,6 +10,8 @@ useHead({ title: computed(() => t('pageTitle.event')) })
 <template>
   <div class="event-page">
     <SubpageHero :title="$t('event.hero')" :subtitle="$t('event.heroSub')" icon="/img/page/event.svg" />
+
+    <EventGuests />
   </div>
 </template>
 

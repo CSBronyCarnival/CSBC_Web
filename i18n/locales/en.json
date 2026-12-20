@@ -295,6 +295,20 @@
   },
   "event": {
     "hero": "Event",
-    "heroSub": "展会详情"
+    "heroSub": "展会详情",
+    "guests": {
+      "title": "Guests",
+      "items": {
+        "test1": {
+          "desc": "Intro for guest test1. More details coming soon."
+        },
+        "test2": {
+          "desc": "Intro for guest test2. More details coming soon."
+        },
+        "test3": {
+          "desc": "Intro for guest test3. More details coming soon."
+        }
+      }
+    }
   }
 }

@@ -296,6 +296,20 @@
   },
   "event": {
     "hero": "展会详情",
-    "heroSub": "Event"
+    "heroSub": "Event",
+    "guests": {
+      "title": "嘉宾",
+      "items": {
+        "test1": {
+          "desc": "嘉宾 test1 的介绍文案，更多信息敬请期待。"
+        },
+        "test2": {
+          "desc": "嘉宾 test2 的介绍文案，更多信息敬请期待。"
+        },
+        "test3": {
+          "desc": "嘉宾 test3 的介绍文案，更多信息敬请期待。"
+        }
+      }
+    }
   }
 }
