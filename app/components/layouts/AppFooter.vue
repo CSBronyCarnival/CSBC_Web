@@ -272,7 +272,7 @@ onUnmounted(() => {
   opacity: 0;
 }
 .footer-record {
-  margin-top: 15px;
+  margin-top: 28px;
 }
 .footer-record p + p {
   margin-top: 4px;
