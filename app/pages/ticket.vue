@@ -47,7 +47,7 @@ const cards = computed(() => [
             :key="i"
             :title="card.title"
             :subtitle="card.subtitle"
-            :price="card.featured ? '¥1999' : i === 0 ? '¥188' : '¥888'"
+            :price="card.featured ? '¥2027' : i === 0 ? '¥208' : '¥999'"
             :unit="card.unit"
             :features="card.features"
             :button-href="card.href"
